@@ -27,6 +27,7 @@
   };
 
   const player = { x: 54, y: 490, w: 25, h: 38, vx: 0, vy: 0, grounded: false, facing: 1, invulnerable: 0 };
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const keys = new Set();
   const particles = [];
   let platforms = [];
@@ -266,7 +267,7 @@
     player.invulnerable = 1.6;
     player.vx = -player.facing * 4;
     player.vy = -5;
-    shake = 10;
+    shake = reducedMotion.matches ? 0 : 10;
     updateHud();
     tone(100, .25, "sawtooth", .3);
     burst(player.x + player.w / 2, player.y + player.h / 2, "#ff684d", 14);
