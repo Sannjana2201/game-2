@@ -72,7 +72,7 @@ button { font: inherit; }
   box-shadow: 0 0 10px #e87250;
 }
 
-.sound-button {
+.sound-button, .pause-button {
   border: 1px solid var(--line);
   border-radius: 4px;
   color: #c4c6be;
@@ -83,6 +83,7 @@ button { font: inherit; }
 }
 
 .sound-button:hover, .tempo-control button:hover { border-color: rgba(255,117,76,.6); color: var(--text); }
+.pause-button:hover { border-color: rgba(255,117,76,.6); color: var(--text); }
 #sound-icon { margin-right: 5px; color: var(--ember); }
 
 .game-panel {

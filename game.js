@@ -21,7 +21,8 @@
     objective: document.getElementById("objective-text"),
     toast: document.getElementById("level-toast"),
     soundButton: document.getElementById("sound-toggle"),
-    soundIcon: document.getElementById("sound-icon")
+    soundIcon: document.getElementById("sound-icon"),
+    pauseButton: document.getElementById("pause-toggle")
   };
 
   const player = { x: 54, y: 490, w: 25, h: 38, vx: 0, vy: 0, grounded: false, facing: 1, invulnerable: 0 };
@@ -40,6 +41,7 @@
   let beatLit = 0;
   let lastBeat = -1;
   let started = false;
+  let paused = false;
   let finished = false;
   let won = false;
   let swingAngle = 0;
@@ -153,6 +155,10 @@
   }
 
   function startGame() {
+    if (paused) {
+      resumeGame();
+      return;
+    }
     if (finished) {
       phase = 1;
       score = 0;
@@ -164,20 +170,45 @@
       beatLit = 0;
       lastBeat = -1;
       finished = false;
+      paused = false;
       won = false;
       makeLevel();
       updateHud();
     }
     started = true;
+    ui.pauseButton.hidden = false;
     ui.overlay.classList.add("is-hidden");
     startAudio();
     tone(440, .12, "triangle", .16);
+  }
+
+  function pauseGame() {
+    if (!started || finished || paused) return;
+    paused = true;
+    keys.clear();
+    ui.pauseButton.textContent = "RESUME";
+    ui.pauseButton.setAttribute("aria-label", "Resume game");
+    ui.overlayEyebrow.textContent = "TAKE A BREATHER";
+    ui.overlayTitle.innerHTML = "The beat<br><em>waits.</em>";
+    ui.overlayCopy.textContent = "Your quarry run is paused. Resume when you are ready.";
+    ui.startButton.textContent = "RESUME GAME";
+    document.querySelector(".overlay-hint").textContent = "PRESS P OR ESC TO RESUME";
+    ui.overlay.classList.remove("is-hidden");
+  }
+
+  function resumeGame() {
+    if (!paused) return;
+    paused = false;
+    ui.pauseButton.textContent = "PAUSE";
+    ui.pauseButton.setAttribute("aria-label", "Pause game");
+    ui.overlay.classList.add("is-hidden");
   }
 
   function showEndScreen(isWin) {
     finished = true;
     won = isWin;
     started = false;
+    ui.pauseButton.hidden = true;
     ui.overlay.classList.remove("is-hidden");
     ui.overlayEyebrow.textContent = isWin ? "QUARRY CONQUERED" : "THE QUARRY CLAIMS ANOTHER";
     ui.overlayTitle.innerHTML = isWin ? "A perfect<br><em>cadence.</em>" : "The beat<br><em>goes on.</em>";
@@ -276,6 +307,7 @@
   }
 
   function update(dt) {
+    if (paused) return;
     elapsed += dt;
     if (toastTimer > 0) {
       toastTimer -= dt;
@@ -687,11 +719,15 @@
   }
 
   window.addEventListener("keydown", event => {
-    const controlled = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "BracketLeft", "BracketRight", "KeyA", "KeyD", "KeyW", "KeyE", "Enter"];
+    const controlled = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "BracketLeft", "BracketRight", "KeyA", "KeyD", "KeyW", "KeyE", "KeyP", "Escape", "Enter"];
     if (controlled.includes(event.code)) event.preventDefault();
     if (!keys.has(event.code)) {
       if (event.code === "Space" || event.code === "ArrowUp" || event.code === "KeyW") jump();
       if (event.code === "KeyE") swingPendulum();
+      if (event.code === "KeyP" || event.code === "Escape") {
+        if (paused) resumeGame();
+        else pauseGame();
+      }
       if (event.code === "BracketLeft") setTempo(-4);
       if (event.code === "BracketRight") setTempo(4);
       if (event.code === "Enter" && !started) startGame();
@@ -710,6 +746,10 @@
   document.getElementById("tempo-down").addEventListener("click", () => setTempo(-4));
   document.getElementById("tempo-up").addEventListener("click", () => setTempo(4));
   ui.startButton.addEventListener("click", startGame);
+  ui.pauseButton.addEventListener("click", () => {
+    if (paused) resumeGame();
+    else pauseGame();
+  });
   ui.soundButton.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     ui.soundButton.setAttribute("aria-pressed", String(soundEnabled));
