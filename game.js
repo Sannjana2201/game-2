@@ -37,6 +37,7 @@
   let bestScore = loadBestScore();
   let health = 3;
   let bpm = 92;
+  let preferredBpm = 92;
   let fog = 0.12;
   let elapsed = 0;
   let beatTime = 0;
@@ -189,7 +190,7 @@
       phase = 1;
       score = 0;
       health = 3;
-      bpm = 92;
+      bpm = preferredBpm;
       fog = .12;
       elapsed = 0;
       beatTime = 0;
@@ -768,6 +769,8 @@
 
   function setTempo(change) {
     bpm = Math.max(60, Math.min(160, bpm + change));
+    preferredBpm = bpm;
+    saveSettings();
     updateHud();
     tone(420 + bpm * 2, .05, "sine", .1);
   }
@@ -781,9 +784,8 @@
   });
   ui.soundButton.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
-    ui.soundButton.setAttribute("aria-pressed", String(soundEnabled));
-    ui.soundIcon.textContent = soundEnabled ? "\u25d6))" : "\u25d6\u00d7";
-    ui.soundButton.lastChild.textContent = soundEnabled ? " SOUND ON" : " SOUND OFF";
+    updateSoundButton();
+    saveSettings();
     if (soundEnabled) startAudio();
     else if (audioContext?.masterGain) audioContext.masterGain.gain.setTargetAtTime(0, audioContext.currentTime, .05);
     if (soundEnabled && audioContext?.masterGain) audioContext.masterGain.gain.setTargetAtTime(.08, audioContext.currentTime, .05);
@@ -808,6 +810,35 @@
     button.addEventListener("pointerleave", release);
   });
 
+  function loadSettings() {
+    try {
+      const settings = JSON.parse(window.localStorage.getItem("emberbeat-settings") || "{}");
+      if (Number.isInteger(settings.bpm) && settings.bpm >= 60 && settings.bpm <= 160) {
+        bpm = settings.bpm;
+        preferredBpm = settings.bpm;
+      }
+      if (typeof settings.soundEnabled === "boolean") soundEnabled = settings.soundEnabled;
+    } catch (error) {
+      console.warn("Unable to load saved game settings.", error);
+    }
+  }
+
+  function saveSettings() {
+    try {
+      window.localStorage.setItem("emberbeat-settings", JSON.stringify({ bpm: preferredBpm, soundEnabled }));
+    } catch (error) {
+      console.warn("Unable to save game settings.", error);
+    }
+  }
+
+  function updateSoundButton() {
+    ui.soundButton.setAttribute("aria-pressed", String(soundEnabled));
+    ui.soundIcon.textContent = soundEnabled ? "\u25d6))" : "\u25d6\u00d7";
+    ui.soundButton.lastChild.textContent = soundEnabled ? " SOUND ON" : " SOUND OFF";
+  }
+
+  loadSettings();
+  updateSoundButton();
   makeLevel();
   updateHud();
   requestAnimationFrame(frame);
