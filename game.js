@@ -303,7 +303,7 @@
   }
 
   function swingPendulum() {
-    if (!started || swingCooldown > 0) return;
+    if (!started || paused || swingCooldown > 0) return;
     const weight = getWeight();
     const playerX = player.x + player.w / 2;
     const playerY = player.y + player.h / 2;
@@ -776,7 +776,7 @@
   }
 
   function jump() {
-    if (started && player.grounded) {
+    if (started && !paused && player.grounded) {
       player.vy = -9.5;
       player.grounded = false;
       tone(330, .07, "triangle", .16);
