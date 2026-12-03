@@ -29,6 +29,8 @@
   const player = { x: 54, y: 490, w: 25, h: 38, vx: 0, vy: 0, grounded: false, facing: 1, invulnerable: 0 };
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const keys = new Set();
+  const keyboardKeys = new Set();
+  const activePointers = new Map();
   const particles = [];
   let platforms = [];
   let glass = [];
@@ -214,6 +216,8 @@
     if (!started || finished || paused) return;
     paused = true;
     keys.clear();
+    keyboardKeys.clear();
+    activePointers.clear();
     ui.pauseButton.textContent = "RESUME";
     ui.pauseButton.setAttribute("aria-label", "Resume game");
     ui.overlayEyebrow.textContent = "TAKE A BREATHER";
@@ -759,21 +763,32 @@
   window.addEventListener("keydown", event => {
     const controlled = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "BracketLeft", "BracketRight", "KeyA", "KeyD", "KeyW", "KeyE", "KeyP", "Escape", "Enter"];
     if (controlled.includes(event.code)) event.preventDefault();
-    if (!keys.has(event.code)) {
-      if (event.code === "Space" || event.code === "ArrowUp" || event.code === "KeyW") jump();
-      if (event.code === "KeyE") swingPendulum();
-      if (event.code === "KeyP" || event.code === "Escape") {
+    if (event.code === "KeyP" || event.code === "Escape") {
+      if (!event.repeat) {
         if (paused) resumeGame();
         else pauseGame();
       }
+      return;
+    }
+    if (!keys.has(event.code)) {
+      if (event.code === "Space" || event.code === "ArrowUp" || event.code === "KeyW") jump();
+      if (event.code === "KeyE") swingPendulum();
       if (event.code === "BracketLeft") setTempo(-4);
       if (event.code === "BracketRight") setTempo(4);
       if (event.code === "Enter" && !started) startGame();
     }
+    keyboardKeys.add(event.code);
     keys.add(event.code);
   });
-  window.addEventListener("keyup", event => keys.delete(event.code));
-  window.addEventListener("blur", () => keys.clear());
+  window.addEventListener("keyup", event => {
+    keyboardKeys.delete(event.code);
+    if (![...activePointers.values()].includes(event.code)) keys.delete(event.code);
+  });
+  window.addEventListener("blur", () => {
+    keys.clear();
+    keyboardKeys.clear();
+    activePointers.clear();
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseGame();
   });
@@ -807,18 +822,26 @@
     const code = control === "left" ? "ArrowLeft" : control === "right" ? "ArrowRight" : control === "jump" ? "Space" : "KeyE";
     const press = event => {
       event.preventDefault();
+      button.setPointerCapture(event.pointerId);
       if (control === "jump") jump();
       else if (control === "interact") swingPendulum();
-      else keys.add(code);
+      else {
+        activePointers.set(event.pointerId, code);
+        keys.add(code);
+      }
     };
     const release = event => {
       event.preventDefault();
-      keys.delete(code);
+      const pressedCode = activePointers.get(event.pointerId);
+      if (pressedCode) {
+        activePointers.delete(event.pointerId);
+        if (!keyboardKeys.has(pressedCode) && ![...activePointers.values()].includes(pressedCode)) keys.delete(pressedCode);
+      }
     };
     button.addEventListener("pointerdown", press);
     button.addEventListener("pointerup", release);
     button.addEventListener("pointercancel", release);
-    button.addEventListener("pointerleave", release);
+    button.addEventListener("lostpointercapture", release);
   });
 
   function loadSettings() {
