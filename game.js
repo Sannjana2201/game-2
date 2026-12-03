@@ -8,6 +8,7 @@
   const ui = {
     hearts: document.getElementById("hearts"),
     score: document.getElementById("score"),
+    bestScore: document.getElementById("best-score"),
     phase: document.getElementById("phase"),
     bpm: document.getElementById("bpm"),
     fogFill: document.getElementById("fog-meter-fill"),
@@ -33,6 +34,7 @@
   let hazards = [];
   let phase = 1;
   let score = 0;
+  let bestScore = loadBestScore();
   let health = 3;
   let bpm = 92;
   let fog = 0.12;
@@ -56,6 +58,7 @@
 
   const anchor = { x: 488, y: 125, length: 155 };
   const exit = { x: 884, y: 476 };
+  const bestScoreKey = "emberbeat-best-score";
 
   function makeLevel() {
     const speed = 1 + (phase - 1) * 0.36;
@@ -136,11 +139,34 @@
     oscillator.stop(audioContext.currentTime + duration);
   }
 
+  function loadBestScore() {
+    try {
+      const savedScore = Number(window.localStorage.getItem("emberbeat-best-score"));
+      return Number.isSafeInteger(savedScore) && savedScore >= 0 ? savedScore : 0;
+    } catch (error) {
+      console.warn("Unable to load the saved best score.", error);
+      return 0;
+    }
+  }
+
+  function saveBestScore() {
+    try {
+      window.localStorage.setItem(bestScoreKey, String(bestScore));
+    } catch (error) {
+      console.warn("Unable to save the best score.", error);
+    }
+  }
+
   function updateHud() {
+    if (score > bestScore) {
+      bestScore = score;
+      saveBestScore();
+    }
     ui.hearts.innerHTML = Array.from({ length: 3 }, (_, i) =>
       `<span class="${i >= health ? "heart-lost" : ""}" aria-hidden="true">${i < health ? "\u2665" : "\u2661"}</span>`).join("");
     ui.hearts.setAttribute("aria-label", `${health} ${health === 1 ? "health" : "health points"}`);
     ui.score.textContent = String(score).padStart(5, "0");
+    ui.bestScore.textContent = String(bestScore).padStart(5, "0");
     ui.phase.innerHTML = `${String(phase).padStart(2, "0")} <span>/ 03</span>`;
     ui.bpm.textContent = bpm;
     ui.fogFill.style.width = `${Math.round(fog * 100)}%`;

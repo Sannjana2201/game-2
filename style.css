@@ -115,6 +115,8 @@ button { font: inherit; }
 .hud-stat:first-child { padding-left: 0; border-left: 0; }
 .stat-label { color: #818983; font-size: 8px; letter-spacing: .16em; }
 .score-stat strong, .phase-stat strong { font-size: 17px; line-height: 1; letter-spacing: .08em; }
+.best-score { color: #818983; font-size: 7px; letter-spacing: .1em; }
+.best-score b { color: #c4c6be; font-weight: 700; }
 .phase-stat strong span { color: #818983; font-size: 11px; }
 .hearts { display: flex; gap: 6px; color: var(--ember); font-size: 14px; letter-spacing: 2px; }
 .heart-lost { color: #494e4a; }
@@ -235,6 +237,7 @@ kbd { min-width: 19px; height: 19px; display: inline-flex; align-items: center; 
   .hud-stat { padding-left: 9px; gap: 5px; }
   .stat-label { font-size: 7px; letter-spacing: .08em; }
   .score-stat strong, .phase-stat strong { font-size: 13px; }
+  .best-score { font-size: 6px; }
   .tempo-control { gap: 4px; }
   .tempo-control button { width: 18px; height: 19px; }
   .tempo-control strong { min-width: 34px; font-size: 12px; }
