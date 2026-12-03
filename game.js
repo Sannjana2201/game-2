@@ -736,6 +736,9 @@
   });
   window.addEventListener("keyup", event => keys.delete(event.code));
   window.addEventListener("blur", () => keys.clear());
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseGame();
+  });
 
   function setTempo(change) {
     bpm = Math.max(60, Math.min(160, bpm + change));
