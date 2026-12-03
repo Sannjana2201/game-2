@@ -59,6 +59,7 @@
   let audioContext = null;
   let ambience = null;
   let lastLandScore = 0;
+  let pauseFocusTarget = null;
 
   const anchor = { x: 488, y: 125, length: 155 };
   const exit = { x: 884, y: 476 };
@@ -214,6 +215,7 @@
 
   function pauseGame() {
     if (!started || finished || paused) return;
+    pauseFocusTarget = document.activeElement instanceof HTMLElement ? document.activeElement : ui.pauseButton;
     paused = true;
     keys.clear();
     keyboardKeys.clear();
@@ -226,6 +228,7 @@
     ui.startButton.textContent = "RESUME GAME";
     document.querySelector(".overlay-hint").textContent = "PRESS P OR ESC TO RESUME";
     ui.overlay.classList.remove("is-hidden");
+    ui.startButton.focus();
   }
 
   function resumeGame() {
@@ -234,6 +237,9 @@
     ui.pauseButton.textContent = "PAUSE";
     ui.pauseButton.setAttribute("aria-label", "Pause game");
     ui.overlay.classList.add("is-hidden");
+    const focusTarget = pauseFocusTarget && pauseFocusTarget.isConnected ? pauseFocusTarget : ui.pauseButton;
+    pauseFocusTarget = null;
+    focusTarget.focus();
   }
 
   function showEndScreen(isWin) {
