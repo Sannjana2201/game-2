@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111313">
+    <title>Emberbeat — The Volcanic Quarry</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Emberbeat home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>EMBER<span class="brand-light">BEAT</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> THE VOLCANIC QUARRY</div>
+        <button class="sound-button" id="sound-toggle" type="button" aria-pressed="true">
+          <span id="sound-icon" aria-hidden="true">◖))</span> SOUND ON
+        </button>
+      </header>
+
+      <section class="game-panel" aria-label="Emberbeat game">
+        <div class="hud">
+          <div class="hud-stat health-stat">
+            <span class="stat-label">VITALS</span>
+            <div class="hearts" id="hearts" aria-label="3 health"></div>
+          </div>
+          <div class="hud-stat score-stat">
+            <span class="stat-label">SCORE</span>
+            <strong id="score">00000</strong>
+          </div>
+          <div class="hud-stat phase-stat">
+            <span class="stat-label">QUARRY DEPTH</span>
+            <strong id="phase">01 <span>/ 03</span></strong>
+          </div>
+          <div class="hud-stat tempo-stat">
+            <span class="stat-label">METRONOME <span class="beat-light" id="beat-light"></span></span>
+            <div class="tempo-control">
+              <button type="button" id="tempo-down" aria-label="Decrease tempo">−</button>
+              <strong><span id="bpm">92</span><small> BPM</small></strong>
+              <button type="button" id="tempo-up" aria-label="Increase tempo">+</button>
+            </div>
+          </div>
+          <div class="hud-stat fog-stat">
+            <span class="stat-label">FOG</span>
+            <div class="fog-meter"><span id="fog-meter-fill"></span></div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="600" aria-label="A platform game in a volcanic quarry"></canvas>
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-card">
+              <span class="eyebrow" id="overlay-eyebrow">A RHYTHM PLATFORMER</span>
+              <h1 id="overlay-title">Find your<br><em>foothold.</em></h1>
+              <p id="overlay-copy">Cross the glass quarry, ride the beat, and follow the ember markers to the exit.</p>
+              <button class="primary-button" id="start-button" type="button">ENTER THE QUARRY <span aria-hidden="true">↗</span></button>
+              <span class="overlay-hint">ARROW KEYS TO MOVE <i>·</i> SPACE TO JUMP</span>
+            </div>
+          </div>
+          <div class="beat-caption" aria-hidden="true"><span></span> LAND ON THE BEAT FOR A BONUS</div>
+          <div class="level-toast" id="level-toast" aria-live="polite"></div>
+        </div>
+
+        <div class="game-footer">
+          <div class="objective"><span class="target-icon" aria-hidden="true">⌖</span><span id="objective-text">OBJECTIVE <b>Reach the glowing exit marker</b></span></div>
+          <div class="fog-caption">VISIBILITY <span id="fog-caption">CLEAR</span></div>
+        </div>
+      </section>
+
+      <footer class="controls-row">
+        <div class="control-hint"><kbd>←</kbd><kbd>→</kbd><span>MOVE</span></div>
+        <div class="control-hint"><kbd>SPACE</kbd><span>JUMP</span></div>
+        <div class="control-hint"><kbd>E</kbd><span>SWING PENDULUM</span></div>
+        <div class="control-hint"><kbd>[</kbd><kbd>]</kbd><span>ADJUST TEMPO</span></div>
+        <div class="controls-note">A LITTLE RHYTHM GOES A LONG WAY.</div>
+      </footer>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <button type="button" data-control="left" aria-label="Move left">←</button>
+        <button type="button" data-control="right" aria-label="Move right">→</button>
+        <button type="button" data-control="jump" aria-label="Jump">JUMP</button>
+        <button type="button" data-control="interact" aria-label="Swing pendulum">SWING</button>
+      </div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>vvv
