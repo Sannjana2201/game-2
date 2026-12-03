@@ -364,6 +364,7 @@
 
     const direction = (keys.has("ArrowRight") || keys.has("KeyD") ? 1 : 0) -
       (keys.has("ArrowLeft") || keys.has("KeyA") ? 1 : 0);
+    const previousPlayerX = player.x;
     if (direction) {
       player.vx += direction * 34 * dt;
       player.facing = direction;
@@ -373,7 +374,7 @@
     player.vx = Math.max(-4.3, Math.min(4.3, player.vx));
     player.x += player.vx;
     player.x = Math.max(0, Math.min(WIDTH - player.w, player.x));
-    const previousBottom = player.y + player.h;
+    let previousBottom = player.y + player.h;
     const wasGrounded = player.grounded;
     player.vy += 24 * dt;
     player.vy = Math.min(player.vy, 14);
@@ -382,6 +383,8 @@
 
     for (const platform of platforms) {
       if (platform.gone) continue;
+      const previousPlatformX = platform.x;
+      const previousPlatformY = platform.y;
       if (platform.kind === "moving") {
         const t = elapsed * platform.speed + platform.offset;
         if (platform.vertical) {
@@ -389,6 +392,14 @@
           platform.x = platform.baseX;
         } else {
           platform.x = platform.baseX + Math.sin(t) * platform.range;
+        }
+        const wasRiding = wasGrounded &&
+          previousBottom >= previousPlatformY - 2 && previousBottom <= previousPlatformY + 5 &&
+          previousPlayerX + player.w > previousPlatformX && previousPlayerX < previousPlatformX + platform.w;
+        if (wasRiding) {
+          player.x += platform.x - previousPlatformX;
+          player.y += platform.y - previousPlatformY;
+          previousBottom += platform.y - previousPlatformY;
         }
       }
       if (platform.kind === "falling" && platform.dropping) {
@@ -407,7 +418,6 @@
           platform.fallTimer += dt;
           if (platform.fallTimer > .65) platform.dropping = true;
         }
-        if (platform.kind === "moving") player.x += platform.x - (platform.previousX ?? platform.x);
         if (!wasGrounded && elapsed - lastLandScore > .5) {
           const beatDistance = Math.min(beatTime, beatLength - beatTime);
           if (beatDistance < .12) {
@@ -419,7 +429,6 @@
           }
         }
       }
-      platform.previousX = platform.x;
     }
 
     for (const barrier of glass) {
