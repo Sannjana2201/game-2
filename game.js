@@ -788,6 +788,7 @@
     keys.clear();
     keyboardKeys.clear();
     activePointers.clear();
+    pauseGame();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseGame();
