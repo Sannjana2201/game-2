@@ -203,6 +203,14 @@
       finished = false;
       paused = false;
       won = false;
+      swingCooldown = 0;
+      shake = 0;
+      toastTimer = 0;
+      particles.length = 0;
+      keys.clear();
+      keyboardKeys.clear();
+      activePointers.clear();
+      ui.toast.classList.remove("show");
       makeLevel();
       updateHud();
     }
