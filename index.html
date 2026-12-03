@@ -25,7 +25,7 @@
         <div class="hud">
           <div class="hud-stat health-stat">
             <span class="stat-label">VITALS</span>
-            <div class="hearts" id="hearts" aria-label="3 health"></div>
+            <div class="hearts" id="hearts" role="status" aria-live="polite" aria-label="3 health"></div>
           </div>
           <div class="hud-stat score-stat">
             <span class="stat-label">SCORE</span>
@@ -34,7 +34,7 @@
           </div>
           <div class="hud-stat phase-stat">
             <span class="stat-label">QUARRY DEPTH</span>
-            <strong id="phase">01 <span>/ 03</span></strong>
+            <strong id="phase" aria-live="polite">01 <span>/ 03</span></strong>
           </div>
           <div class="hud-stat tempo-stat">
             <span class="stat-label">METRONOME <span class="beat-light" id="beat-light"></span></span>
