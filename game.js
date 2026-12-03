@@ -136,7 +136,7 @@
 
   function updateHud() {
     ui.hearts.innerHTML = Array.from({ length: 3 }, (_, i) =>
-      `<span class="${i >= health ? "heart-lost" : ""}" aria-hidden="true">${i < health ? "â™¥" : "â™¡"}</span>`).join("");
+      `<span class="${i >= health ? "heart-lost" : ""}" aria-hidden="true">${i < health ? "\u2665" : "\u2661"}</span>`).join("");
     ui.hearts.setAttribute("aria-label", `${health} ${health === 1 ? "health" : "health points"}`);
     ui.score.textContent = String(score).padStart(5, "0");
     ui.phase.innerHTML = `${String(phase).padStart(2, "0")} <span>/ 03</span>`;
@@ -179,7 +179,7 @@
     ui.overlayCopy.textContent = isWin
       ? `You found your footing through all three depths. Final score: ${String(score).padStart(5, "0")}.`
       : `You made it to depth ${phase}. Catch your breath, then take another run at the quarry.`;
-    ui.startButton.innerHTML = `PLAY AGAIN <span aria-hidden="true">â†—</span>`;
+    ui.startButton.innerHTML = `PLAY AGAIN <span aria-hidden="true">\u2197</span>`;
     document.querySelector(".overlay-hint").textContent = "PRESS ENTER TO TRY AGAIN";
   }
 
@@ -193,7 +193,7 @@
     fog = Math.min(.68, fog + .16);
     makeLevel();
     updateHud();
-    showToast(`DEPTH ${String(phase).padStart(2, "0")} â€” THE QUARRY DEEPENS`);
+    showToast(`DEPTH ${String(phase).padStart(2, "0")} \u2014 THE QUARRY DEEPENS`);
     tone(660, .15, "triangle", .18);
   }
 
@@ -705,7 +705,7 @@
   ui.soundButton.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     ui.soundButton.setAttribute("aria-pressed", String(soundEnabled));
-    ui.soundIcon.textContent = soundEnabled ? "â—–))" : "â—–Ã—";
+    ui.soundIcon.textContent = soundEnabled ? "\u25d6))" : "\u25d6\u00d7";
     ui.soundButton.lastChild.textContent = soundEnabled ? " SOUND ON" : " SOUND OFF";
     if (soundEnabled) startAudio();
     else if (audioContext?.masterGain) audioContext.masterGain.gain.setTargetAtTime(0, audioContext.currentTime, .05);
