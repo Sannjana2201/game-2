@@ -248,7 +248,7 @@
   function burst(x, y, color, count) {
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 1 + Math.random() * 4;
+      const speed = (1 + Math.random() * 4) * 60;
       particles.push({
         x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1,
         life: .45 + Math.random() * .55, maxLife: .9, size: 2 + Math.random() * 4, color
@@ -262,8 +262,8 @@
       particles.push({
         x: barrier.x + Math.random() * barrier.w,
         y: barrier.y + Math.random() * barrier.h,
-        vx: (Math.random() - .5) * 6,
-        vy: -Math.random() * 4 - .5,
+        vx: (Math.random() - .5) * 360,
+        vy: (-Math.random() * 4 - .5) * 60,
         life: .5 + Math.random() * .5,
         maxLife: 1,
         size: 3 + Math.random() * 6,
@@ -399,9 +399,9 @@
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.life -= dt;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 10 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 600 * dt;
       if (p.life <= 0) particles.splice(i, 1);
     }
   }
