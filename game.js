@@ -374,6 +374,7 @@
     player.x += player.vx;
     player.x = Math.max(0, Math.min(WIDTH - player.w, player.x));
     const previousBottom = player.y + player.h;
+    const wasGrounded = player.grounded;
     player.vy += 24 * dt;
     player.vy = Math.min(player.vy, 14);
     player.y += player.vy;
@@ -407,7 +408,7 @@
           if (platform.fallTimer > .65) platform.dropping = true;
         }
         if (platform.kind === "moving") player.x += platform.x - (platform.previousX ?? platform.x);
-        if (platform.kind === "moving" && elapsed - lastLandScore > .5) {
+        if (!wasGrounded && elapsed - lastLandScore > .5) {
           const beatDistance = Math.min(beatTime, beatLength - beatTime);
           if (beatDistance < .12) {
             score += 25;
