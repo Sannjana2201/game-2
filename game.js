@@ -162,6 +162,15 @@
     }
   }
 
+  window.addEventListener("storage", event => {
+    if (event.key !== bestScoreKey || event.newValue === null) return;
+    const updatedBest = Number(event.newValue);
+    if (Number.isSafeInteger(updatedBest) && updatedBest > bestScore) {
+      bestScore = updatedBest;
+      updateHud();
+    }
+  });
+
   function updateHud() {
     if (score > bestScore) {
       bestScore = score;
