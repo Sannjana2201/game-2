@@ -157,7 +157,12 @@
       phase = 1;
       score = 0;
       health = 3;
+      bpm = 92;
       fog = .12;
+      elapsed = 0;
+      beatTime = 0;
+      beatLit = 0;
+      lastBeat = -1;
       finished = false;
       won = false;
       makeLevel();
