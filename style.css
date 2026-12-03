@@ -85,6 +85,10 @@ button { font: inherit; }
 .sound-button:hover, .tempo-control button:hover { border-color: rgba(255,117,76,.6); color: var(--text); }
 .pause-button:hover { border-color: rgba(255,117,76,.6); color: var(--text); }
 #sound-icon { margin-right: 5px; color: var(--ember); }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #ffab83;
+  outline-offset: 3px;
+}
 
 .game-panel {
   border: 1px solid rgba(220, 207, 183, .16);
