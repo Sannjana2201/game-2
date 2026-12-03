@@ -370,12 +370,15 @@
         break;
       }
     }
+    if (finished) return;
 
     const weight = getWeight();
     if (Math.hypot(player.x + player.w / 2 - weight.x, player.y + player.h / 2 - weight.y) < 23) damage();
+    if (finished) return;
 
     if (player.y > HEIGHT + 60) {
       damage();
+      if (finished) return;
       player.x = Math.max(25, player.x - 75);
       player.y = 440;
       player.vy = -3;
